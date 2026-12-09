@@ -42,6 +42,27 @@ function updateLeapYearStatus() {
 }
 
 if (typeof document !== "undefined") {
+  const themeToggle = document.getElementById("theme-toggle");
+  const preferredDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const updateThemeToggle = () => {
+    const theme = document.documentElement.style.colorScheme ||
+      (preferredDark.matches ? "dark" : "light");
+    const label = theme === "dark" ? "Lyst tema" : "Mørkt tema";
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.title = label;
+    document.getElementById("moon-icon").toggleAttribute("hidden", theme === "dark");
+    document.getElementById("sun-icon").toggleAttribute("hidden", theme !== "dark");
+  };
+  themeToggle.addEventListener("click", () => {
+    const theme = document.documentElement.style.colorScheme ||
+      (preferredDark.matches ? "dark" : "light");
+    document.documentElement.style.colorScheme = theme === "dark" ? "light" : "dark";
+    updateThemeToggle();
+  });
+  preferredDark.addEventListener("change", updateThemeToggle);
+  updateThemeToggle();
+  themeToggle.hidden = false;
+
   updateLeapYearStatus();
   document
     .getElementById("toggle-explanation-text")
