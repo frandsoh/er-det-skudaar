@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,16 +9,17 @@
   <body>
     <h1>Er det skudår?</h1>
     <h2 id="leap-year-status"></h2>
-    <div class="toggle-explanation" id="toggle-explanation-text">
+    <button type="button" class="toggle-explanation" id="toggle-explanation-text" aria-expanded="false" aria-controls="leap-year-explanation">
       <span>Hvorfor?</span>
       <svg
         class="chevron"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
+        aria-hidden="true"
       >
         <path d="M12 16.5l-7-7 1.41-1.41L12 13.67l5.59-5.59L19 9.5l-7 7z" />
       </svg>
-    </div>
+    </button>
     <div class="collapse-content" id="leap-year-explanation">
       <p id="leap-year-explanation-text"></p>
     </div>

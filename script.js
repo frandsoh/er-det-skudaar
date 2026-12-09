@@ -1,36 +1,27 @@
-const currentYear = new Date().getFullYear();
-
-const divisibleByFour = currentYear % 4 === 0;
-const divisibleByHundred = currentYear % 100 === 0;
-const divisibleByFourHundred = currentYear % 400 === 0;
-
-function isLeapYear() {
-  return (divisibleByFour && !divisibleByHundred) || divisibleByFourHundred;
+function isLeapYear(year) {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
 
-function getLeapYearExplanation() {
-  if (isLeapYear()) {
-    if (divisibleByFourHundred) {
-      return `${currentYear} er et skudår, fordi det er dividerbart med 400.`;
-    } else {
-      return `${currentYear} er et skudår, fordi det er dividerbart med 4, men ikke med 100.`;
+function getLeapYearExplanation(year) {
+  if (isLeapYear(year)) {
+    if (year % 400 === 0) {
+      return `${year} er et skudår, fordi det er dividerbart med 400.`;
     }
-  } else {
-    let explanation = `${currentYear} er ikke et skudår, fordi `;
-    if (!divisibleByFour) {
-      explanation += `det ikke er dividerbart med 4.`;
-    } else if (divisibleByHundred && !divisibleByFourHundred) {
-      explanation += `det er dividerbart med 100, men ikke med 400.`;
-    }
-    return explanation;
+    return `${year} er et skudår, fordi det er dividerbart med 4, men ikke med 100.`;
   }
+
+  if (year % 4 !== 0) {
+    return `${year} er ikke et skudår, fordi det ikke er dividerbart med 4.`;
+  }
+  return `${year} er ikke et skudår, fordi det er dividerbart med 100, men ikke med 400.`;
 }
 
 function toggleExplanation() {
   const explanationDiv = document.getElementById("leap-year-explanation");
   const toggleText = document.getElementById("toggle-explanation-text");
+  const isOpen = explanationDiv.classList.contains("show");
 
-  if (explanationDiv.classList.contains("show")) {
+  if (isOpen) {
     explanationDiv.classList.remove("show");
     toggleText.classList.remove("show");
     toggleText.querySelector("span").textContent = "Hvorfor?";
@@ -39,12 +30,29 @@ function toggleExplanation() {
     toggleText.classList.add("show");
     toggleText.querySelector("span").textContent = "Skjul forklaring";
   }
+  toggleText.setAttribute("aria-expanded", String(!isOpen));
 }
 
-const leapYearStatus = isLeapYear() ? "Ja!" : "Nej!";
-document.getElementById("leap-year-status").textContent = leapYearStatus;
-document.getElementById("leap-year-explanation-text").textContent =
-  getLeapYearExplanation();
-document
-  .getElementById("toggle-explanation-text")
-  .addEventListener("click", toggleExplanation);
+function updateLeapYearStatus() {
+  const currentYear = new Date().getFullYear();
+  document.getElementById("leap-year-status").textContent =
+    isLeapYear(currentYear) ? "Ja!" : "Nej!";
+  document.getElementById("leap-year-explanation-text").textContent =
+    getLeapYearExplanation(currentYear);
+}
+
+if (typeof document !== "undefined") {
+  updateLeapYearStatus();
+  document
+    .getElementById("toggle-explanation-text")
+    .addEventListener("click", toggleExplanation);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      updateLeapYearStatus();
+    }
+  });
+}
+
+if (typeof module !== "undefined") {
+  module.exports = { isLeapYear, getLeapYearExplanation };
+}

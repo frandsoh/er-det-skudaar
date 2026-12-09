@@ -33,6 +33,11 @@ p {
   align-items: center;
   user-select: none; /* Prevent text selection */
   margin: 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
 }
 
 .toggle-explanation .chevron {
