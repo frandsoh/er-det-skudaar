@@ -5,15 +5,15 @@ function isLeapYear(year) {
 function getLeapYearExplanation(year) {
   if (isLeapYear(year)) {
     if (year % 400 === 0) {
-      return `${year} er et skudår, fordi det er dividerbart med 400.`;
+      return `${year} er et skudår og har 29 dage i februar. Årstallet kan deles med 400.`;
     }
-    return `${year} er et skudår, fordi det er dividerbart med 4, men ikke med 100.`;
+    return `${year} er et skudår og har 29 dage i februar. Årstallet kan deles med 4, men ikke med 100.`;
   }
 
   if (year % 4 !== 0) {
-    return `${year} er ikke et skudår, fordi det ikke er dividerbart med 4.`;
+    return `${year} er ikke et skudår. Årstallet kan ikke deles med 4.`;
   }
-  return `${year} er ikke et skudår, fordi det er dividerbart med 100, men ikke med 400.`;
+  return `${year} er ikke et skudår. Årstallet kan deles med 100, men ikke med 400.`;
 }
 
 function toggleExplanation() {
