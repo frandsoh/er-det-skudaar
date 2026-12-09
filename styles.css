@@ -52,14 +52,20 @@ p {
 }
 
 .collapse-content {
-  overflow: hidden;
-  max-height: 0;
-  transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
+  display: grid;
+  flex-shrink: 0;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s ease-out, opacity 0.5s ease-out;
   opacity: 0;
 }
 
+.collapse-content > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .collapse-content.show {
-  max-height: 200px; /* Adjust as needed */
+  grid-template-rows: 1fr;
   opacity: 1;
 }
 
